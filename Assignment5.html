@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Task Manager</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .task-form {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .task-form input {
+      padding: 10px;
+      width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 5px 0 0 5px;
+      outline: none;
+    }
+    .task-form button {
+      padding: 10px;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+      border-radius: 0 5px 5px 0;
+    }
+    .task-form button:hover {
+      background-color: #45a049;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+      max-width: 400px;
+      margin: auto;
+    }
+    li {
+      background: white;
+      margin-bottom: 10px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .actions button {
+      margin-left: 5px;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    .actions .delete {
+      background-color: #f44336;
+      color: white;
+    }
+    .actions .update {
+      background-color: #008CBA;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Mini Task Manager</h1>
+
+<div class="task-form">
+  <input type="text" id="taskInput" placeholder="Enter new task">
+  <button onclick="addTask()">Add Task</button>
+</div>
+
+<ul id="taskList">
+  <!-- Tasks will appear here -->
+</ul>
+
+<script>
+  let tasks = [];
+
+  function showTasks() {
+    const taskList = document.getElementById('taskList');
+    taskList.innerHTML = '';
+    tasks.forEach((task, index) => {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        ${task}
+        <span class="actions">
+          <button class="update" onclick="updateTask(${index})">Update</button>
+          <button class="delete" onclick="deleteTask(${index})">Delete</button>
+        </span>
+      `;
+      taskList.appendChild(li);
+    });
+  }
+
+  function addTask() {
+    const taskInput = document.getElementById('taskInput');
+    const task = taskInput.value.trim();
+    if(task === '') {
+      alert('Please enter a task');
+      return;
+    }
+    tasks.push(task);
+    taskInput.value = '';
+    showTasks();
+  }
+
+  function deleteTask(index) {
+    tasks.splice(index, 1);
+    showTasks();
+  }
+
+  function updateTask(index) {
+    const newTask = prompt('Update your task:', tasks[index]);
+    if(newTask !== null && newTask.trim() !== '') {
+      tasks[index] = newTask.trim();
+      showTasks();
+    }
+  }
+
+  // Show tasks on page load
+  showTasks();
+</script>
+
+</body>
+</html>
